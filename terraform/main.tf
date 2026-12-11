@@ -35,9 +35,15 @@ variable "environments" {
   default = {
     dev     = "10.10.0.0/16"
     staging = "10.20.0.0/16"
+
   }
 }
 
-# TODO (Part 2): call the module once per environment with for_each over var.environments.
-#   source = "./modules/network", name = each.key, cidr = each.value
-#   Leave enable_nat at its default.
+module "network" {
+  for_each = var.environments
+  source   = "./modules/network"
+
+  name       = each.key
+  cidr       = each.value
+  enable_nat = false
+}
